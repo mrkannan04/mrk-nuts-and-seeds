@@ -1,8 +1,8 @@
 .cart-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(18, 40, 29, 0.48);
-  z-index: 1400;
+  background: rgba(18, 40, 29, 0.52);
+  z-index: 3100;
   display: flex;
   justify-content: flex-end;
 }

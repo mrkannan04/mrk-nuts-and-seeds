@@ -45,6 +45,37 @@ textarea {
   margin-inline: auto;
 }
 
+.custom-mix-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: start;
+}
+.custom-mix-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+.contact-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+@media (max-width: 840px) {
+  .custom-mix-layout,
+  .contact-layout,
+  .contact-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   html,
   body {
@@ -52,6 +83,10 @@ textarea {
   }
   .container {
     width: calc(100% - 1.25rem);
+  }
+  .custom-mix-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
   }
   .section-head {
     margin: 0 auto 1.5rem;

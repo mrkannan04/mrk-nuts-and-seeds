@@ -1,12 +1,12 @@
-import React, { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   Heart,
   Menu,
   Search,
   ShoppingBag,
   Sparkles,
-  UserCheck,
   X,
   PhoneCall,
 } from "lucide-react";
@@ -19,6 +19,19 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setSearchOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -125,9 +138,6 @@ export default function Navbar() {
               <span className="cart-label">Cart</span>
               <span className="cart-count-pill">{cartCount}</span>
             </button>
-            <Link to="/admin/login" className="icon-btn admin-portal-link" title="Admin Dashboard">
-              <UserCheck size={18} />
-            </Link>
           </div>
         </div>
 
@@ -160,51 +170,56 @@ export default function Navbar() {
         )}
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="mobile-drawer-backdrop" onClick={() => setMobileOpen(false)}>
-          <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
-            <div className="mobile-drawer-head">
-              <span className="serif brand-title">{settings.brand_name}</span>
-              <button className="icon-btn" onClick={() => setMobileOpen(false)}>
-                <X size={20} />
-              </button>
-            </div>
-            <form onSubmit={handleSearch} className="mobile-search">
-              <input
-                type="text"
-                className="input"
-                placeholder="Search products..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </form>
-            <div className="mobile-links">
-              <Link to="/" onClick={() => setMobileOpen(false)}>Home</Link>
-              <Link to="/shop" onClick={() => setMobileOpen(false)}>Shop All</Link>
-              <Link to="/gift-boxes" onClick={() => setMobileOpen(false)}>Gift Boxes</Link>
-              <Link to="/custom-mix" onClick={() => setMobileOpen(false)}>Custom Dry-Fruit Mix</Link>
-              <Link to="/wishlist" onClick={() => setMobileOpen(false)}>Wishlist ({wishlistIds.length})</Link>
-              <Link to="/about" onClick={() => setMobileOpen(false)}>Our Story</Link>
-              <Link to="/faq" onClick={() => setMobileOpen(false)}>FAQ</Link>
-              <Link to="/contact" onClick={() => setMobileOpen(false)}>Contact Us</Link>
-              <hr />
-              <div className="mobile-cats-label">Categories</div>
-              {categories.map((c) => (
-                <Link
-                  key={c.id}
-                  to={`/shop?category=${c.slug}`}
+      {/* Mobile Drawer rendered via Portal to body so header backdrop-filter never traps it */}
+      {mobileOpen &&
+        createPortal(
+          <div className="mobile-drawer-backdrop" onClick={() => setMobileOpen(false)}>
+            <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
+              <div className="mobile-drawer-head">
+                <span className="serif brand-title">{settings.brand_name}</span>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label="Close navigation menu"
                   onClick={() => setMobileOpen(false)}
                 >
-                  {c.name}
-                </Link>
-              ))}
-              <hr />
-              <Link to="/admin/login" onClick={() => setMobileOpen(false)}>Admin Dashboard</Link>
+                  <X size={20} />
+                </button>
+              </div>
+              <form onSubmit={handleSearch} className="mobile-search">
+                <input
+                  type="text"
+                  className="input"
+                  placeholder="Search products..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </form>
+              <div className="mobile-links">
+                <Link to="/" onClick={() => setMobileOpen(false)}>Home</Link>
+                <Link to="/shop" onClick={() => setMobileOpen(false)}>Shop All</Link>
+                <Link to="/gift-boxes" onClick={() => setMobileOpen(false)}>Gift Boxes</Link>
+                <Link to="/custom-mix" onClick={() => setMobileOpen(false)}>Custom Dry-Fruit Mix</Link>
+                <Link to="/wishlist" onClick={() => setMobileOpen(false)}>Wishlist ({wishlistIds.length})</Link>
+                <Link to="/about" onClick={() => setMobileOpen(false)}>Our Story</Link>
+                <Link to="/faq" onClick={() => setMobileOpen(false)}>FAQ</Link>
+                <Link to="/contact" onClick={() => setMobileOpen(false)}>Contact Us</Link>
+                <hr />
+                <div className="mobile-cats-label">Categories</div>
+                {categories.map((c) => (
+                  <Link
+                    key={c.id}
+                    to={`/shop?category=${c.slug}`}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {c.name}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </header>
   );
 }

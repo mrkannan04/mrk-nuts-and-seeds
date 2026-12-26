@@ -104,8 +104,8 @@ export default function CustomMixPage() {
         </p>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1.15fr 0.85fr", gap: "2rem", alignItems: "start" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: "1rem" }}>
+      <div className="custom-mix-layout">
+        <div className="custom-mix-cards">
           {products.map((p) => {
             const isPicked = selected.some((s) => s.product.id === p.id);
             return (

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { Minus, Plus, ShoppingBag, Tag, Trash2, Truck, X } from "lucide-react";
 import { useStore } from "../context/StoreContext";
@@ -34,7 +35,7 @@ export default function CartDrawer() {
     setCouponCode(couponInput.trim().toUpperCase());
   };
 
-  return (
+  return createPortal(
     <div className="cart-backdrop" onClick={() => setCartOpen(false)}>
       <aside className="cart-drawer" onClick={(e) => e.stopPropagation()} aria-label="Shopping Cart">
         <div className="cart-head">
@@ -221,6 +222,7 @@ export default function CartDrawer() {
           </div>
         )}
       </aside>
-    </div>
+    </div>,
+    document.body
   );
 }

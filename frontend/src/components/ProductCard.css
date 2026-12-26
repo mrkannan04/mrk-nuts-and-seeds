@@ -13,6 +13,10 @@
   box-shadow: var(--shadow-card);
   border-color: rgba(196, 154, 69, 0.55);
 }
+.product-card.info-active {
+  transform: none;
+  z-index: 50;
+}
 
 .product-media {
   position: relative;

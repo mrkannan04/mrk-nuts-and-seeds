@@ -56,7 +56,7 @@ export function ContactPage() {
         <h1 className="section-title">Contact &amp; Bulk Gifting</h1>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.1fr", gap: "2.5rem", alignItems: "start" }}>
+      <div className="contact-layout">
         <div style={{ background: "var(--bg-ivory)", border: "1px solid var(--border-warm)", borderRadius: "16px", padding: "2rem", display: "grid", gap: "1.1rem" }}>
           <h2 className="serif" style={{ margin: 0 }}>Visit or Message Us</h2>
           <div style={{ display: "flex", gap: "0.75rem" }}><MapPin size={18} color="var(--forest-800)" /><span>{settings.address}</span></div>
@@ -79,7 +79,7 @@ export function ContactPage() {
             <label className="form-label">Name *</label>
             <input required className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.85rem" }}>
+          <div className="contact-two-col">
             <div className="form-field">
               <label className="form-label">Email</label>
               <input type="email" className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
