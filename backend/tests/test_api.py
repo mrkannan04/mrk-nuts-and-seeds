@@ -25,6 +25,11 @@ def test_public_storefront_and_catalog(client):
     prod_resp = client.get("/api/public/products")
     assert prod_resp.status_code == 200
     products = prod_resp.json()
+    # Verify products are grouped contiguously by category order (no scattered seeds/dates)
+    from itertools import groupby
+    grouped_cats = [k for k, _ in groupby(products, key=lambda x: x["category_slug"])]
+    assert len(grouped_cats) == len(set(grouped_cats))
+    assert grouped_cats == ["nuts", "seeds", "raisins", "dry-fruits", "dates", "honey-wellness", "gift-boxes"]
     slugs = {p["slug"] for p in products}
     expected_slugs = {
         "cashew",

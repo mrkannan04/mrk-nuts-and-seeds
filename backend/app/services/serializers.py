@@ -77,6 +77,7 @@ def serialize_product(product: Product, include_inactive_variants: bool = False)
         "category_id": product.category_id,
         "category_name": product.category.name if product.category else "",
         "category_slug": product.category.slug if product.category else "",
+        "category_order": product.category.display_order if product.category else 999,
         "name": product.name,
         "slug": product.slug,
         "short_tagline": product.short_tagline,

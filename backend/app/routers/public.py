@@ -174,7 +174,7 @@ def list_public_products(
     elif sort == "discount":
         serialized.sort(key=lambda x: x["max_discount"], reverse=True)
     else:
-        serialized.sort(key=lambda x: (not x["is_featured"], x["display_order"], x["id"]))
+        serialized.sort(key=lambda x: (x.get("category_order", 999), x["display_order"], x["id"]))
 
     return serialized
 
