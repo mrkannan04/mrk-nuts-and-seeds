@@ -58,7 +58,7 @@ export default function ProductDetailPage() {
   const isWishlisted = wishlistIds.includes(product.id);
   const inStock = activeVariant && activeVariant.stock_quantity > 0;
   const isEnquiryOnly = !!product.is_price_on_request;
-  const waNum = (settings?.whatsapp_number || "919876543210").replace(/\D/g, "");
+  const waNum = (settings?.whatsapp_number || "918190987827").replace(/\D/g, "");
   const waEnquiryUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(
     `Hello ${settings?.brand_name || "Mr. K Nuts and Seeds"}, I would like to know the current price & order ${product.name} (${activeVariant?.weight_label || "250g"}).`
   )}`;

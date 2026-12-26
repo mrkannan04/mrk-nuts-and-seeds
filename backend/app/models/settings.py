@@ -16,8 +16,8 @@ class BusinessSettings(Base):
         nullable=False,
         default="Free Delivery on orders above ₹1,499 • Use code PURE10 for 10% off your harvest box",
     )
-    whatsapp_number = Column(String(30), nullable=False, default="919876543210")
-    phone_number = Column(String(30), nullable=False, default="+91 98765 43210")
+    whatsapp_number = Column(String(30), nullable=False, default="918190987827")
+    phone_number = Column(String(30), nullable=False, default="+91 81909 87827")
     email = Column(String(255), nullable=False, default="hello@misternutsandseeds.com")
     address = Column(
         Text,

@@ -23,7 +23,7 @@ export default function ProductCard({ product }) {
   const hoverTimerRef = useRef(null);
   const cardRef = useRef(null);
   const isEnquiryOnly = !!product.is_price_on_request;
-  const waNum = (settings?.whatsapp_number || "919876543210").replace(/\D/g, "");
+  const waNum = (settings?.whatsapp_number || "918190987827").replace(/\D/g, "");
   const getWaEnquiryUrl = (weight) =>
     `https://wa.me/${waNum}?text=${encodeURIComponent(
       `Hello ${settings?.brand_name || "Mr. K Nuts and Seeds"}, I would like to know the current price and order ${product.name} (${weight || "250g"}).`

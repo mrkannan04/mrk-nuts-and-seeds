@@ -46,6 +46,10 @@ def run_all():
             settings.INVOICE_DIR.mkdir(parents=True, exist_ok=True)
             settings.UPLOAD_DIR = tmp_path / "uploads"
             settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+            settings.CLOUDINARY_URL = ""
+            settings.CLOUDINARY_CLOUD_NAME = ""
+            settings.CLOUDINARY_API_KEY = ""
+            settings.CLOUDINARY_API_SECRET = ""
 
             def _override_get_db():
                 try:
