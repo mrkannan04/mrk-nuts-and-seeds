@@ -1,12 +1,19 @@
 """Application configuration loaded from environment variables."""
 from functools import lru_cache
 from pathlib import Path
+import tempfile
 from typing import List
 from dotenv import load_dotenv
 import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
+
+
+def _normalize_db_url(raw: str) -> str:
+    if raw.startswith("postgres://"):
+        return "postgresql+psycopg2://" + raw[len("postgres://"):]
+    return raw
 
 
 class Settings:
@@ -16,10 +23,13 @@ class Settings:
     APP_ENV: str = os.getenv("APP_ENV", "development")
     DEBUG: bool = os.getenv("DEBUG", "true").lower() == "true"
     API_PREFIX: str = os.getenv("API_PREFIX", "/api")
+    IS_VERCEL: bool = bool(os.getenv("VERCEL"))
 
-    DATABASE_URL: str = os.getenv(
-        "DATABASE_URL",
-        "postgresql+psycopg2://postgres:postgres@localhost:5432/mister_nuts_seeds",
+    DATABASE_URL: str = _normalize_db_url(
+        os.getenv(
+            "DATABASE_URL",
+            "postgresql+psycopg2://postgres:postgres@localhost:5432/mister_nuts_seeds",
+        )
     )
 
     JWT_SECRET_KEY: str = os.getenv(
@@ -36,7 +46,11 @@ class Settings:
 
     @property
     def CORS_ORIGINS(self) -> List[str]:
-        return [o.strip() for o in self.CORS_ORIGINS_RAW.split(",") if o.strip()]
+        origins = [o.strip() for o in self.CORS_ORIGINS_RAW.split(",") if o.strip()]
+        for env_host in (os.getenv("VERCEL_URL"), os.getenv("VERCEL_BRANCH_URL")):
+            if env_host:
+                origins.append(f"https://{env_host.strip()}")
+        return list(dict.fromkeys(origins))
 
     CLOUDINARY_URL: str = os.getenv("CLOUDINARY_URL", "").strip()
     CLOUDINARY_CLOUD_NAME: str = os.getenv("CLOUDINARY_CLOUD_NAME", "").strip()
@@ -51,8 +65,17 @@ class Settings:
             or (self.CLOUDINARY_CLOUD_NAME and self.CLOUDINARY_API_KEY and self.CLOUDINARY_API_SECRET)
         )
 
-    UPLOAD_DIR: Path = BASE_DIR / os.getenv("UPLOAD_DIR", "uploads")
-    INVOICE_DIR: Path = BASE_DIR / os.getenv("INVOICE_DIR", "generated_invoices")
+    # On Vercel serverless runtime, deployment root is read-only; use OS temp dir (/tmp on Linux)
+    UPLOAD_DIR: Path = (
+        Path(tempfile.gettempdir()) / "mrk_uploads"
+        if os.getenv("VERCEL")
+        else BASE_DIR / os.getenv("UPLOAD_DIR", "uploads")
+    )
+    INVOICE_DIR: Path = (
+        Path(tempfile.gettempdir()) / "mrk_invoices"
+        if os.getenv("VERCEL")
+        else BASE_DIR / os.getenv("INVOICE_DIR", "generated_invoices")
+    )
 
     DEFAULT_ADMIN_EMAIL: str = os.getenv("DEFAULT_ADMIN_EMAIL", "admin@misternutsandseeds.com")
     DEFAULT_ADMIN_PASSWORD: str = os.getenv("DEFAULT_ADMIN_PASSWORD", "Admin@MrK2026!")
