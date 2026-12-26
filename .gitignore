@@ -1,0 +1,30 @@
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env
+
+# Local databases & generated runtime files
+*.db
+*.sqlite
+*.sqlite3
+backend/mrk_preview.db
+backend/uploads/
+backend/generated_invoices/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,51 @@
+/* MISTER NUTS AND SEEDS — Luxury Botanical Design Tokens */
+:root {
+  /* Core Palette */
+  --bg-cream: #faf6ee;
+  --bg-ivory: #fffdf9;
+  --bg-sand: #f2eadc;
+  --bg-sage-tint: #eef3ee;
+
+  --forest-900: #12281d;
+  --forest-800: #1b3b2b;
+  --forest-700: #254d39;
+  --forest-600: #316149;
+
+  --gold-600: #a67d2e;
+  --gold-500: #c49a45;
+  --gold-400: #d9b66c;
+  --gold-200: #f3e6c8;
+
+  --ink-900: #221e1a;
+  --ink-700: #453f38;
+  --ink-500: #736b62;
+  --ink-400: #9a9186;
+
+  --border-warm: #e4dac9;
+  --border-subtle: #ede6d8;
+
+  --success-600: #1f6f4a;
+  --success-bg: #e7f4ed;
+  --warning-600: #a86416;
+  --warning-bg: #fdf1df;
+  --danger-600: #a82c2c;
+  --danger-bg: #fbe9e9;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Elevation & Radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 8px 28px rgba(27, 59, 43, 0.06);
+  --shadow-card: 0 12px 36px rgba(34, 30, 26, 0.08);
+  --shadow-popover: 0 22px 54px rgba(18, 40, 29, 0.16);
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
