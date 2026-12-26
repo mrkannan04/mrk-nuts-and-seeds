@@ -367,21 +367,127 @@
     align-items: flex-start;
   }
   .products-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
   .testimonials-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 540px) {
-  .products-grid,
-  .category-grid,
-  .pillars-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 1.5rem 0 2.1rem;
+  }
+  .hero-grid {
+    gap: 1.5rem;
+  }
+  .hero-badge {
+    font-size: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+  .hero-title {
+    font-size: 1.95rem;
+    margin-bottom: 0.6rem;
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 1.15rem;
+  }
+  .hero-actions {
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+  }
+  .hero-actions .btn {
+    padding: 0.6rem 1.05rem;
+    font-size: 0.82rem;
+  }
+  .hero-trust-strip {
+    gap: 0.65rem 1rem;
+    font-size: 0.75rem;
+  }
+  .hero-frame img {
+    aspect-ratio: 16 / 10;
+  }
+  .hero-floating-card {
+    bottom: 0.65rem;
+    left: 0.65rem;
+    padding: 0.45rem 0.75rem;
+  }
+  .hero-floating-card span {
+    font-size: 0.88rem;
+  }
+  .home-section {
+    padding: 2.25rem 0;
+  }
+  /* Amazon-style horizontal swipeable category strip on mobile */
+  .category-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.7rem;
+    padding-bottom: 0.45rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .category-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .category-card {
+    flex: 0 0 118px;
+    scroll-snap-align: start;
+    border-radius: var(--radius-sm);
+  }
+  .category-meta {
+    padding: 0.55rem 0.45rem;
+  }
+  .category-meta h3 {
+    font-size: 0.92rem;
+  }
+  .category-meta span {
+    font-size: 0.68rem;
+  }
+  /* Crisp 2-column Amazon-style product grid on phones */
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
   }
   .section-head-split {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 1.15rem;
+  }
+  .offers-band {
+    padding: 2.4rem 0;
+  }
+  .offers-gift-overlay {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .pillar-card {
+    padding: 1rem 0.85rem;
+  }
+  .pillar-card h3 {
+    font-size: 1.05rem;
+  }
+  .pillar-card p {
+    font-size: 0.78rem;
+  }
+  .concierge-box {
+    padding: 1.35rem 1.15rem;
+    gap: 1.1rem;
+  }
+  .concierge-btns {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .concierge-btns .btn {
+    flex: 1;
   }
 }

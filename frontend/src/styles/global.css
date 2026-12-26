@@ -45,6 +45,27 @@ textarea {
   margin-inline: auto;
 }
 
+@media (max-width: 640px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  .container {
+    width: calc(100% - 1.25rem);
+  }
+  .section-head {
+    margin: 0 auto 1.5rem;
+  }
+  .section-title {
+    font-size: 1.65rem;
+  }
+  .toast-container {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.85rem;
+  }
+}
+
 /* Smooth page entrance */
 @keyframes fadeSlideUp {
   from {

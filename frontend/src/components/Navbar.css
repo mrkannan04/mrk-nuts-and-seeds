@@ -325,19 +325,53 @@
 }
 
 @media (max-width: 680px) {
+  .announcement-bar {
+    padding: 0.32rem 0;
+  }
   .announcement-pill,
   .announcement-wa {
     display: none;
   }
   .announcement-text {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav-inner {
+    height: 60px;
+    gap: 0.4rem;
+  }
+  .brand-link {
+    gap: 0.45rem;
+    min-width: 0;
+  }
+  .brand-logo {
+    width: 34px;
+    height: 34px;
   }
   .brand-title {
-    font-size: 1rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .brand-sub {
     display: none;
+  }
+  .nav-actions {
+    gap: 0.3rem;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .admin-portal-link {
+    display: none;
+  }
+  .cart-trigger-btn {
+    padding: 0.38rem 0.65rem;
   }
   .cart-label {
     display: none;
