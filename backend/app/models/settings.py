@@ -18,11 +18,11 @@ class BusinessSettings(Base):
     )
     whatsapp_number = Column(String(30), nullable=False, default="918190987827")
     phone_number = Column(String(30), nullable=False, default="+91 81909 87827")
-    email = Column(String(255), nullable=False, default="hello@misternutsandseeds.com")
+    email = Column(String(255), nullable=False, default="kannanero29@gmail.com")
     address = Column(
         Text,
         nullable=False,
-        default="42 Botanical Market Road, Indiranagar, Bengaluru, Karnataka 560038",
+        default="Veerappan Chathiram, Erode - 638004, Tamil Nadu",
     )
     delivery_charge = Column(Numeric(10, 2), nullable=False, default=75)
     free_delivery_threshold = Column(Numeric(10, 2), nullable=False, default=1499)
