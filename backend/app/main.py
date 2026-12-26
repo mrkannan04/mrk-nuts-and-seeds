@@ -6,7 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
-from app.database import Base, engine, SessionLocal
+from app.database import ensure_db_initialized, SessionLocal
+from app.models.product import Product
 from app.routers import (
     admin_auth,
     admin_customers,
@@ -20,7 +21,6 @@ from app.routers import (
     admin_settings,
     public,
 )
-from app.seed import seed_database
 
 logger = logging.getLogger("mrk")
 settings = get_settings()
@@ -29,12 +29,7 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     try:
-        Base.metadata.create_all(bind=engine)
-        db = SessionLocal()
-        try:
-            seed_database(db)
-        finally:
-            db.close()
+        ensure_db_initialized()
     except Exception as exc:
         logger.warning("Database initialization skipped/deferred on startup: %s", exc)
     yield
@@ -74,8 +69,26 @@ app.include_router(admin_settings.router, prefix=api_prefix)
 
 @app.get("/api/health")
 def health_check():
+    db_ok = False
+    product_count = 0
+    db_error = None
+    try:
+        ensure_db_initialized()
+        db = SessionLocal()
+        try:
+            product_count = db.query(Product).count()
+            db_ok = True
+        finally:
+            db.close()
+    except Exception as exc:
+        db_error = str(exc).split("\n")[0][:240]
+
     return {
-        "status": "ok",
+        "status": "ok" if db_ok else "degraded",
         "brand": settings.APP_NAME,
         "cloudinary_configured": settings.cloudinary_enabled,
+        "database_connected": db_ok,
+        "database_source": settings.DB_SOURCE,
+        "product_count": product_count,
+        "db_error": db_error,
     }

@@ -16,6 +16,20 @@ def _normalize_db_url(raw: str) -> str:
     return raw
 
 
+def _resolve_database_url() -> tuple[str, str]:
+    for key in ("DATABASE_URL", "POSTGRES_URL", "DATABASE_URL_UNPOOLED", "POSTGRES_PRISMA_URL"):
+        val = os.getenv(key, "").strip()
+        if val:
+            return _normalize_db_url(val), key
+    if os.getenv("VERCEL"):
+        tmp_db = Path(tempfile.gettempdir()) / "mrk_vercel_preview.db"
+        return f"sqlite:///{tmp_db.as_posix()}", "vercel_ephemeral_sqlite_fallback"
+    return "postgresql+psycopg2://postgres:postgres@localhost:5432/mister_nuts_seeds", "default_local_postgres"
+
+
+_RESOLVED_DB_URL, _DB_SOURCE = _resolve_database_url()
+
+
 class Settings:
     """Centralized configuration settings for the FastAPI backend."""
 
@@ -25,12 +39,8 @@ class Settings:
     API_PREFIX: str = os.getenv("API_PREFIX", "/api")
     IS_VERCEL: bool = bool(os.getenv("VERCEL"))
 
-    DATABASE_URL: str = _normalize_db_url(
-        os.getenv(
-            "DATABASE_URL",
-            "postgresql+psycopg2://postgres:postgres@localhost:5432/mister_nuts_seeds",
-        )
-    )
+    DATABASE_URL: str = _RESOLVED_DB_URL
+    DB_SOURCE: str = _DB_SOURCE
 
     JWT_SECRET_KEY: str = os.getenv(
         "JWT_SECRET_KEY",

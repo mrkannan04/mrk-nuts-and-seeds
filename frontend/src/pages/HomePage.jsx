@@ -24,18 +24,35 @@ export default function HomePage() {
   const [activeHomeCat, setActiveHomeCat] = useState("all");
   const [bestSellers, setBestSellers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [copiedCode, setCopiedCode] = useState("");
 
-  useEffect(() => {
+  const fetchProducts = () => {
+    setLoading(true);
+    setLoadError("");
     Promise.all([
       publicApi.getProducts(),
       publicApi.getProducts({ best_seller: true }),
     ])
       .then(([all, best]) => {
+        if (!Array.isArray(all)) {
+          throw new Error("Unexpected response from /api/public/products");
+        }
         setAllProducts(all);
-        setBestSellers(best.slice(0, 4));
+        setBestSellers(Array.isArray(best) ? best.slice(0, 4) : []);
+      })
+      .catch((err) => {
+        setLoadError(
+          err.response?.data?.detail ||
+            err.message ||
+            "Unable to load products from the backend API."
+        );
       })
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    fetchProducts();
   }, []);
 
   const visibleHomeProducts =
@@ -167,6 +184,14 @@ export default function HomePage() {
           </div>
           {loading ? (
             <div className="loading-grid">Loading curated collection...</div>
+          ) : loadError ? (
+            <div className="shop-empty">
+              <h3 className="serif">Could not connect to product catalogue</h3>
+              <p>{loadError}</p>
+              <button type="button" className="btn btn-primary btn-sm" onClick={fetchProducts}>
+                Retry Loading Products
+              </button>
+            </div>
           ) : (
             <div className="products-grid">
               {visibleHomeProducts.map((prod) => (

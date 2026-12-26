@@ -70,7 +70,9 @@ export function StoreProvider({ children }) {
   const refreshStorefront = useCallback(async () => {
     try {
       const data = await publicApi.getStorefront();
-      setStorefront(data);
+      if (data && data.settings && Array.isArray(data.categories)) {
+        setStorefront(data);
+      }
     } catch {
       // keep defaults if backend temporarily offline
     } finally {
