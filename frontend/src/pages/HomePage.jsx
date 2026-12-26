@@ -183,7 +183,11 @@ export default function HomePage() {
             ))}
           </div>
           {loading ? (
-            <div className="loading-grid">Loading curated collection...</div>
+            <div className="products-grid">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="skeleton-card" />
+              ))}
+            </div>
           ) : loadError ? (
             <div className="shop-empty">
               <h3 className="serif">Could not connect to product catalogue</h3>

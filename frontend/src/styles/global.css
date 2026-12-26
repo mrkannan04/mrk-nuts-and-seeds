@@ -101,20 +101,32 @@ textarea {
   }
 }
 
-/* Smooth page entrance */
-@keyframes fadeSlideUp {
+/* Smooth page entrance (opacity-only so fixed overlays never clip) */
+@keyframes fadeInSoft {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .page-transition {
-  animation: fadeSlideUp 0.42s var(--ease-luxury);
+  animation: fadeInSoft 0.28s var(--ease-luxury);
+}
+
+/* Smooth Loading Skeleton */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton-card {
+  height: 360px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-warm);
+  background: linear-gradient(90deg, #f5efe3 25%, #fffdf9 50%, #f5efe3 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
 }
 
 /* Shared Luxury Buttons */

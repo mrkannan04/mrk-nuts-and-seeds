@@ -495,11 +495,22 @@
     padding: 0.46rem 0.65rem;
     font-size: 0.76rem;
   }
-  .product-info-panel {
+  .mobile-info-backdrop {
     position: fixed;
-    inset: auto 0.6rem 0.6rem 0.6rem;
+    inset: 0;
+    background: rgba(18, 40, 29, 0.56);
+    z-index: 3200;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0.6rem;
+  }
+  .product-info-panel {
+    position: relative;
+    inset: auto;
+    width: 100%;
     max-height: 82vh;
-    z-index: 1300;
+    z-index: 3201;
   }
   .info-two-col {
     grid-template-columns: 1fr;

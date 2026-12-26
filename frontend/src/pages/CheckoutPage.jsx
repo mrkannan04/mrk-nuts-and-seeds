@@ -62,6 +62,7 @@ export default function CheckoutPage() {
       const res = await publicApi.checkoutWhatsApp(payload);
       setOrderConfirmation(res);
       clearCart();
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       showToast(`Order ${res.order.order_number} saved! Redirecting to WhatsApp...`);
       window.open(res.whatsapp_url, "_blank", "noopener,noreferrer");
     } catch (err) {

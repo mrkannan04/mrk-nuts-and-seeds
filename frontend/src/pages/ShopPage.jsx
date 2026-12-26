@@ -19,19 +19,19 @@ export default function ShopPage({ presetFilter = null, pageTitle = null, pageSu
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
     setCategory(searchParams.get("category") || "all");
-    if (!presetFilter) {
-      setSpecialFilter(searchParams.get("filter") || "all");
-    }
+    setSpecialFilter(presetFilter || searchParams.get("filter") || "all");
     const qSearch = searchParams.get("search");
     if (qSearch !== null) setSearch(qSearch);
   }, [searchParams, presetFilter]);
 
-  useEffect(() => {
+  const fetchShopProducts = () => {
     let active = true;
     setLoading(true);
+    setLoadError("");
     const params = { sort };
     if (search.trim()) params.search = search.trim();
     if (category && category !== "all") params.category = category;
@@ -44,7 +44,14 @@ export default function ShopPage({ presetFilter = null, pageTitle = null, pageSu
     publicApi
       .getProducts(params)
       .then((res) => {
-        if (active) setProducts(res);
+        if (active) {
+          setProducts(Array.isArray(res) ? res : []);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setLoadError(err.response?.data?.detail || err.message || "Could not load products.");
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -52,6 +59,13 @@ export default function ShopPage({ presetFilter = null, pageTitle = null, pageSu
     return () => {
       active = false;
     };
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchShopProducts();
+    }, 160);
+    return () => clearTimeout(timer);
   }, [search, category, sort, maxPrice, inStockOnly, specialFilter]);
 
   const clearFilters = () => {
@@ -176,7 +190,20 @@ export default function ShopPage({ presetFilter = null, pageTitle = null, pageSu
 
       {/* Products Grid */}
       {loading ? (
-        <div className="shop-empty">Loading curated products...</div>
+        <div className="shop-grid">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={i} className="skeleton-card" />
+          ))}
+        </div>
+      ) : loadError ? (
+        <div className="shop-empty">
+          <Filter size={34} />
+          <h3 className="serif">Could not load products</h3>
+          <p>{loadError}</p>
+          <button className="btn btn-primary btn-sm" onClick={fetchShopProducts}>
+            Retry
+          </button>
+        </div>
       ) : products.length === 0 ? (
         <div className="shop-empty">
           <Filter size={34} />

@@ -124,12 +124,20 @@ export function StoreProvider({ children }) {
         coupon_code: couponCode || null,
       });
       setCartQuote(quote);
-    } catch {
+    } catch (err) {
+      if (err.response?.status === 404 || err.response?.status === 400) {
+        // Auto-clean stale cart items whose variant IDs no longer exist after DB refresh
+        const msg = err.response?.data?.detail || "";
+        if (msg.includes("unavailable") || msg.includes("not found")) {
+          setCartItems([]);
+          showToast("Some older cart items were refreshed. Please re-add from catalogue.", "error");
+        }
+      }
       setCartQuote(null);
     } finally {
       setQuoteLoading(false);
     }
-  }, [cartItems, couponCode]);
+  }, [cartItems, couponCode, showToast]);
 
   useEffect(() => {
     refreshCartQuote();
